@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('./partials/head.ejs') %>
+<body>
+  <%- include('./partials/navbar.ejs') %>
+  <main class="auth-container">
+    <div class="auth-card">
+      <h2>Log-in into Account</h2>
+      <form action="/log-in" method="post">
+        <div class="formGroup">
+          <label for="username">Email (Username)</label>
+          <input type="email" name="username" placeholder="john@example.com" required>
+          <% if (errors?.username) { %>
+          <p class="error"><%= errors.username.msg %></p>
+          <% } %>
+        </div>
+        <div class="formGroup">
+          <label for="password">Password</label>
+          <input type="password" name="password" required>
+          <% if (errors?.password) { %>
+          <p class="error"><%= errors.password.msg %></p>
+          <% } %>
+        </div>
+
+      
+
+      <button type="submit" class="auth-btn">Login</button>
+
+      <p class="auth-footer">
+        Don't have an account? 
+      <a href="/sign-up">Sign Up</a>
+      </p>
+
+      </form>
+    </div>
+  </main>
+  <%- include('./partials/footer.ejs') %>
+</body>
+</html>
