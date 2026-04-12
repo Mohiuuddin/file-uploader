@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('./partials/head.ejs') %>
+<body>
+
+<%- include('./partials/navbar.ejs') %>
+
+<div class="app">
+
+  <!-- 🔹 Sidebar -->
+  <aside class="sidebar">
+    <h3>My Drive</h3>
+
+    <ul>
+      <% folders.forEach(folder => { %>
+      <li>
+        <a href="/folder/<%=folder.id%>">📁 <%= folder.name %></a>
+         
+      </li>
+       
+      <%  })%>
+    </ul>
+
+  </aside>
+
+
+  <!-- 🔹 Main -->
+  <main class="main">
+
+    <!-- Top Actions -->
+    <div class="actions">
+    
+      <form id="uploadForm" action="/upload" method="post" enctype="multipart/form-data" style="display: none;">
+        <input type="file" id="fileInput" name="file">
+        <input type="hidden" name="folderId" value="<%= folder.id %>">
+      </form>
+
+      <a class="btn upload" id="uploadBtn">Upload</a>
+    </div>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <%= folder.name %> > Files
+    </div>
+
+    <!-- Grid -->
+    <div class="grid">
+
+      <!-- Folder -->
+      
+
+      <!-- File -->
+       <% folder.files.forEach(file=>{ %>
+        <div class="card">
+        <a href="#" class="cardItem"><%= file.name %></a>
+        <div class="card-actions">
+        <a href="" class="btn details">Details</a>
+        <a href="/file/<%= file.id %>/delete" class="btn delete" onclick="return confirm('Delete this file?')" >Delete</a>
+        </div>
+
+      </div>
+      <% }) %>
+      
+    </div>
+
+  </main>
+
+</div>
+
+
+<script>
+  const uploadBtn = document.getElementById('uploadBtn');
+  const fileInput = document.getElementById('fileInput');
+  const uploadForm = document.getElementById('uploadForm');
+
+   uploadBtn.addEventListener('click', (e) => {
+    e.preventDefault(); 
+    fileInput.click();  
+  });
+
+  fileInput.addEventListener('change', () => {
+    if(fileInput.files.length > 0){
+      uploadForm.submit(); 
+    }
+  });
+
+ 
+
+</script>
+
+</body>
+</html>

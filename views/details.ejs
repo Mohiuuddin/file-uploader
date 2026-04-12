@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('./partials/head.ejs') %>
+<body>
+
+<%- include('./partials/navbar.ejs') %>
+
+<div class="app">
+
+  <!-- 🔹 Sidebar -->
+  <aside class="sidebar">
+    <h3>My Drive</h3>
+
+    <ul>
+      <% folders.forEach(folder => { %>
+      <li>
+        <a href="/folder/<%=folder.id%>">📁 <%= folder.name %></a>
+        <form action="/folder/<%=folder.id%>/delete" method="post">
+          
+          <button type="submit" style="background: none; border: none; cursor: pointer; padding: 0; font-size: 1.8rem;"> 🗑️</button>
+        </form>
+      </li>
+      
+      <%  }) %>
+      
+    </ul>
+  </aside>
+
+
+  <!-- 🔹 Main -->
+  <main class="main">
+   
+    <div class="details-container">
+
+  <div class="details-card">
+    <h2 class="title">📄 File Details</h2>
+
+    <div class="info">
+      <p><span>Name:</span> <%= file.name %></p>
+      <p><span>Size:</span> <%= (file.size / 1024).toFixed(2) %> KB</p>
+      <p><span>Uploaded:</span> <%= new Date(file.createdAt).toLocaleString() %></p>
+      <p>
+        <span>Folder:</span> 
+        <%= file.folder ? file.folder.name : 'Root' %>
+      </p>
+    </div>
+
+    <div class="actions">
+      <a href="<%= file.url %>" download class="btn download">⬇ Download</a>
+    </div>
+
+  </div>
+
+</div>
+
+  </main>
+
+</div>
+
+
+
+</body>
+</html>

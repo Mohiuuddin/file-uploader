@@ -2,9 +2,14 @@
     <nav class="navBar">
       <div class="logo">FileUploader</div>
       <div class="nav-items">
-        <a href="#">Home</a>
+        <a href="/">Home</a>
+        
+        <% if(currentUser && currentUser.id) { %>
+        <a href="/logout" class="btn login">Logout</a>
+        <% } else { %>
         <a href="/log-in" class="btn login">Login</a>
         <a href="/sign-up" class="btn signup">Sign Up</a>
+        <% } %>
       </div>
     </nav>
   </header>
