@@ -200,7 +200,7 @@ const folder_get = async(req, res, next)=>{
       return res.status(404).send('Folder not out');
     }
 
-    res.render('folder', {folders, folder});
+    res.render('folder', {folders, folder,  shareLink: null});
 
   }catch(err){
     next(err);
@@ -361,6 +361,48 @@ const details_get = async(req, res, next)=>{
  
 }
 
+const folder_share_post = async (req, res, next)=>{
+  try{
+    const { folderId, duration } = req.body;
+    const days = parseInt(duration);
+    const expiresAt = new Date();
+    expiresAt.setDate(expiresAt.getDate()+ days);
+
+    const share = await prisma.share.create({
+      data: {
+        folderId,
+        expiresAt
+      }
+    });
+
+    const link = `http://localhost:3000/share/${share.id}`;
+
+    const folders = await prisma.folder.findMany({
+    where: {
+      userId: req.user.id
+    },
+    orderBy: {
+      createdAt: 'desc'
+    }
+  });
+
+    const folder = await prisma.folder.findFirst({
+      where: {
+        id: folderId,
+        userId: req.user.id,
+      },
+      include: {
+        files: true,
+      },
+    });
+    
+    res.render('folder', {folders, folder, shareLink: link});
+
+  }catch(err){
+    next(err);
+  }
+}
+
 
 module.exports = {
   signUp_get,
@@ -374,6 +416,7 @@ module.exports = {
   folder_get,
   delete_file_post,
   delete_folder_post,
-  details_get
+  details_get,
+  folder_share_post,
 
 }

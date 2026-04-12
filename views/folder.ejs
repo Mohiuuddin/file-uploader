@@ -27,6 +27,39 @@
   <!-- 🔹 Main -->
   <main class="main">
 
+
+  <div id="shareModal" class="modal">
+  <div class="modal-content">
+    <h3 class="shareTitle">Share Folder</h3>
+
+    <form action="/folder/<%=folder.id%>/share" method="POST">
+      <input type="hidden" name="folderId" value="<%= folder.id %>">
+
+      <div class="formGroup">
+        <label>Duration (days)</label>
+        <input type="number" name="duration" min="1" required>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="closeShareModal" class="btn btnCancel">Cancel</button>
+        <button type="submit" class="btn btnCreate">Generate Link</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+<div id="linkModal" class="modal">
+  <div class="modal-content">
+    <h3>Share Link</h3>
+
+    <input type="text" value="<%= shareLink || '' %>" readonly>
+
+    <button onclick="copyLink()" class="btn btnCreate">Copy</button>
+    <button id="closeLinkModal" class="btn btnCancel">Close</button>
+  </div>
+</div>
+
     <!-- Top Actions -->
     <div class="actions">
     
@@ -36,6 +69,11 @@
       </form>
 
       <a class="btn upload" id="uploadBtn">Upload</a>
+
+      
+
+      <a class="btn upload" id="shareFolder">Share Folder</a>
+
     </div>
 
     <!-- Breadcrumb -->
@@ -54,7 +92,7 @@
         <div class="card">
         <a href="#" class="cardItem"><%= file.name %></a>
         <div class="card-actions">
-        <a href="" class="btn details">Details</a>
+        <a href="/file/<%=file.id %>/details" class="btn details">Details</a>
         <a href="/file/<%= file.id %>/delete" class="btn delete" onclick="return confirm('Delete this file?')" >Delete</a>
         </div>
 
@@ -84,6 +122,42 @@
     }
   });
 
+  const shareBtn = document.getElementById('shareFolder');
+  const shareModal = document.getElementById('shareModal');
+  const closeShareModal = document.getElementById('closeShareModal');
+
+  shareBtn.addEventListener('click', ()=>{
+    shareModal.style.display = 'flex';
+  });
+
+  closeShareModal.addEventListener('click', ()=>{
+    shareModal.style.display = 'none';
+  });
+
+  window.addEventListener('click', (e)=>{
+    if(e.target === shareModal){
+      shareModal.style.display = 'none';
+    }
+  });
+
+
+
+const linkModal = document.getElementById('linkModal');
+const closeLinkModal = document.getElementById('closeLinkModal');
+
+<% if (shareLink) { %>
+  linkModal.style.display = 'flex';
+<% } %>
+
+closeLinkModal.addEventListener('click', () => {
+  linkModal.style.display = 'none';
+});
+
+window.addEventListener('click', (e) => {
+  if (e.target === linkModal) {
+    linkModal.style.display = 'none';
+  }
+});
  
 
 </script>

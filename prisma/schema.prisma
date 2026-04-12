@@ -36,6 +36,7 @@ model Folder {
   userId String
   user User @relation(fields: [userId], references: [id])
   files File[]
+  shares Share[]
 }
 
 model File {
@@ -48,5 +49,17 @@ model File {
   user User @relation(fields: [userId], references: [id])
   folderId String?
   folder Folder? @relation(fields: [folderId], references: [id])
+}  
+
+model Share {
+  id String @id @default(uuid())
+  folderId String
+  folder Folder @relation(fields: [folderId], references: [id])
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
 }
+
+
+
 

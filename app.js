@@ -49,6 +49,17 @@ app.use((req, res, next)=>{
 
 app.use('/', router);
 
+app.use((err, req, res, next) => {
+  if (err.code === 'LIMIT_FILE_SIZE') {
+    return res.send('File too large. Max 10MB allowed.');
+  }
+
+  if (err.message.includes('Only')) {
+    return res.send(err.message);
+  }
+
+  next(err);
+})
 
 
 app.listen(3000);

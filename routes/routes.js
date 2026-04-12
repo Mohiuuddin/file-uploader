@@ -2,6 +2,8 @@ const express = require('express');
 const router = express.Router();
 const controller = require('../controller/controler');
 const multer = require('multer');
+const path = require('path');
+
 
 const storage = multer.diskStorage({
   destination: function(req, file, cb){
@@ -13,7 +15,27 @@ const storage = multer.diskStorage({
   }
 });
 
-const upload = multer({ storage: storage });
+const fileFilter = (req, file, cb)=>{
+  const allowedTypes = ['.png', '.jpg', '.jpeg', '.pdf', '.txt'];
+  const ext = path.extname(file.originalname).toLocaleLowerCase();
+
+  if(allowedTypes.includes(ext)){
+    cb(null, true);
+  }else{
+    cb(new Error('Only PNG, JPG, JPEG, PDF, TXT files allowed'), false);
+  }
+};
+
+
+
+const upload = multer({ 
+  storage: storage,
+  limits: {
+    fileSize: 10 * 1024 * 1024
+  },
+  fileFilter: fileFilter 
+
+});
 
 
 const isAuth = (req, res, next)=>{
@@ -38,6 +60,8 @@ router.post('/file/:id/delete', isAuth, controller.delete_file_post);
 router.post('/folder/:id/delete', isAuth, controller.delete_folder_post);
 
 router.get('/file/:id/details', isAuth, controller.details_get);
+
+router.post('/folder/:id/share', isAuth, controller.folder_share_post);
 
 router.get('/logout', isAuth, controller.logout_get);
 
